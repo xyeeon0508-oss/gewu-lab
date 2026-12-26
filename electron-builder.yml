@@ -1,0 +1,26 @@
+appId: com.gewulab.desktop
+productName: 格物云实验
+directories:
+  buildResources: build
+  output: release
+files:
+  - 'out/**/*'
+  - '!**/*.map'
+fileAssociations:
+  - ext: gewu
+    name: GeWu Lab Experiment
+    description: 格物云实验存档文件
+win:
+  target:
+    - nsis
+    - portable
+  artifactName: '${productName}-${version}-${arch}.${ext}'
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+mac:
+  target:
+    - dmg
+  artifactName: '${productName}-${version}-${arch}.${ext}'

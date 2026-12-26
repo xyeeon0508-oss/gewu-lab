@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gw-bg: #eef2fa;
+  --gw-ink: #1c2333;
+  --gw-muted: #5d6780;
+  --gw-brand: #3056d3;
+  --gw-brand-soft: rgba(48, 86, 211, 0.12);
+  --gw-accent: #f59e0b;
+  --gw-ok: #10b981;
+  --gw-danger: #ef4444;
+  --gw-font: 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', system-ui, sans-serif;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  font-family: var(--gw-font);
+  color: var(--gw-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Tablet / Seewo whiteboard touch canvas isolation: prevent browser pan/zoom/long-press */
+.gw-touch-canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tactile glass range slider thumbs sized comfortably for fingers & styluses */
+input[type='range'] {
+  touch-action: pan-x;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+}
+@media (pointer: coarse) {
+  input[type='range'] {
+    height: 28px;
+  }
+  input[type='range']::-webkit-slider-thumb {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+/* ============================================================
+ * 格物工作台同源 · Apple visionOS Liquid Glass 通透玻璃体系
+ * ============================================================ */
+
+/* 2D 平面视图底层通透壁纸（蓝/桃/薄荷/淡紫柔和极光，供玻璃折射） */
+.gw-ambient-bg {
+  background:
+    radial-gradient(1050px 720px at 8% 4%, rgba(96, 140, 255, 0.34), transparent 60%),
+    radial-gradient(920px 680px at 92% 18%, rgba(255, 168, 134, 0.26), transparent 58%),
+    radial-gradient(860px 760px at 45% 100%, rgba(52, 211, 153, 0.24), transparent 60%),
+    radial-gradient(720px 620px at 82% 86%, rgba(167, 139, 250, 0.24), transparent 60%),
+    #eef2f9;
+}
+
+.gw-ambient-darkroom {
+  background:
+    radial-gradient(900px 620px at 14% 12%, rgba(56, 189, 248, 0.14), transparent 62%),
+    radial-gradient(840px 620px at 86% 84%, rgba(129, 140, 248, 0.14), transparent 62%),
+    #080d1a;
+}
+
+/* 通透玻璃（Clear Liquid Glass）：通透折射 + 顶边亮白高光 + 深桌面上保持高可读性 */
+.gw-glass-clear {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+  backdrop-filter: blur(12px) saturate(1.65) brightness(1.04);
+  -webkit-backdrop-filter: blur(12px) saturate(1.65) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    inset 1px 0 0 rgba(255, 255, 255, 0.32),
+    inset -1px 0 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.24),
+    0 14px 36px rgba(16, 24, 40, 0.16);
+}
+
+/* 磨砂玻璃（Frosted Glass）：更高雾度与文字对比度 */
+.gw-glass-frosted {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(1.45);
+  -webkit-backdrop-filter: blur(18px) saturate(1.45);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    0 12px 32px rgba(16, 24, 40, 0.12);
+}
+
+/* 暗室态通透玻璃（光学暗室 / 深色实验室） */
+.gw-glass-dark-clear {
+  background: linear-gradient(
+    155deg,
+    rgba(18, 28, 52, 0.72) 0%,
+    rgba(14, 22, 42, 0.56) 100%
+  );
+  backdrop-filter: blur(12px) saturate(1.55) brightness(1.08);
+  -webkit-backdrop-filter: blur(12px) saturate(1.55) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.3),
+    inset 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset -1px 0 0 rgba(255, 255, 255, 0.14),
+    0 16px 40px rgba(0, 0, 0, 0.42);
+}
+
+.gw-glass-dark-frosted {
+  background: rgba(15, 23, 42, 0.76);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+}
+
+/* 玻璃内子卡片：克制通透，保证可读性 */
+.gw-subcard {
+  background: rgba(255, 255, 255, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.gw-subcard-dark {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* 分段选择器（与格物工作台 .material-seg 一脉相承） */
+.gw-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.gw-seg-dark {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* 细滑滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.48);
+}
